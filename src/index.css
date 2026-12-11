@@ -1,0 +1,175 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #07080b;
+  --bg-elevated: rgba(18, 18, 20, 0.78);
+  --bg-card: rgba(255, 255, 255, 0.035);
+  --bg-card-strong: rgba(255, 255, 255, 0.065);
+  --border: rgba(237, 230, 216, 0.1);
+  --border-strong: rgba(237, 230, 216, 0.22);
+  --text: #bcb6ab;
+  --text-muted: #8a8378;
+  --text-subtle: #635d53;
+  --text-heading: #f6f1e7;
+  --accent: #e3b45c;
+  --accent-2: #c96f4e;
+  --accent-soft: rgba(227, 180, 92, 0.12);
+  --accent-border: rgba(227, 180, 92, 0.32);
+  --accent-glow: rgba(227, 180, 92, 0.26);
+  --success-soft: rgba(122, 196, 149, 0.14);
+  --danger-soft: rgba(201, 111, 78, 0.15);
+  --gradient: linear-gradient(130deg, #e3b45c 0%, #d68f54 48%, #c96f4e 100%);
+  --nav-bg-scrolled: rgba(7, 8, 11, 0.78);
+  --menu-bg: rgba(10, 10, 13, 0.97);
+  --surface-soft: rgba(246, 241, 231, 0.035);
+  --surface-strong: linear-gradient(145deg, rgba(227, 180, 92, 0.16), rgba(201, 111, 78, 0.08));
+  --orb-opacity: 0.6;
+  --grid-opacity: 0.05;
+  --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.4);
+  --shadow-strong: 0 36px 90px rgba(0, 0, 0, 0.5);
+  --btn-primary-text: #1a1206;
+  --body-glow: rgba(227, 180, 92, 0.09);
+  --section-divider: linear-gradient(90deg, transparent, rgba(227, 180, 92, 0.3), transparent);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f1e6;
+  --bg-elevated: rgba(255, 253, 248, 0.78);
+  --bg-card: rgba(255, 255, 255, 0.66);
+  --bg-card-strong: rgba(255, 255, 255, 0.92);
+  --border: rgba(39, 32, 22, 0.1);
+  --border-strong: rgba(39, 32, 22, 0.2);
+  --text: #4a4237;
+  --text-muted: #746b5d;
+  --text-subtle: #938a7c;
+  --text-heading: #211a10;
+  --accent: #b9793a;
+  --accent-2: #a2492f;
+  --accent-soft: rgba(185, 121, 58, 0.12);
+  --accent-border: rgba(185, 121, 58, 0.3);
+  --accent-glow: rgba(185, 121, 58, 0.2);
+  --success-soft: rgba(79, 140, 103, 0.14);
+  --danger-soft: rgba(162, 73, 47, 0.12);
+  --gradient: linear-gradient(130deg, #b9793a 0%, #ab5d37 48%, #a2492f 100%);
+  --nav-bg-scrolled: rgba(246, 241, 230, 0.82);
+  --menu-bg: rgba(252, 248, 240, 0.97);
+  --surface-soft: rgba(39, 32, 22, 0.035);
+  --surface-strong: linear-gradient(145deg, rgba(185, 121, 58, 0.14), rgba(162, 73, 47, 0.08));
+  --orb-opacity: 0.4;
+  --grid-opacity: 0.05;
+  --shadow-soft: 0 24px 54px rgba(39, 32, 22, 0.1);
+  --shadow-strong: 0 30px 64px rgba(39, 32, 22, 0.14);
+  --btn-primary-text: #fbf6ec;
+  --body-glow: rgba(185, 121, 58, 0.1);
+  --section-divider: linear-gradient(90deg, transparent, rgba(185, 121, 58, 0.26), transparent);
+}
+
+:root {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --max-width: 1200px;
+  --nav-height: 86px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top center, var(--body-glow), transparent 32%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 22%, transparent), transparent 22%),
+    var(--bg);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+#root {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--text-heading);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+  transition: color 0.3s ease;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
